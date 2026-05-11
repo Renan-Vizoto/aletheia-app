@@ -1,27 +1,64 @@
 {
   "expo": {
-    "name": "aletheia-mobile",
+    "name": "Aletheia",
     "slug": "aletheia-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#0c0e14"
     },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Aletheia usa a câmera só no instante da foto para registrar o conteúdo. Não acessamos sua galeria nesta aba.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Aletheia precisa acessar fotos apenas na aba Verificar, para comparar com a base certificada.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "O Aletheia pode ler fotos que você escolhe nas consultas.",
+          "savePhotosPermission": "Depois de registrar uma foto, o Aletheia pode guardar uma cópia no seu rolo de imagens — só se você permitir.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      "expo-font"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Aletheia captura apenas no momento do registro na aba Registrar.",
+        "NSPhotoLibraryUsageDescription": "Na aba Verificar, Aletheia lê a imagem que você escolhe para consultar a base.",
+        "NSPhotoLibraryAddUsageDescription": "Depois de registrar uma foto, Aletheia pode salvar uma cópia no seu rolo de imagens."
+      }
     },
     "android": {
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES",
+        "android.permission.READ_EXTERNAL_STORAGE"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#0c0e14"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "usesCleartextTraffic": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
