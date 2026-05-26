@@ -59,7 +59,6 @@ export function VerifyScreen({ apiBaseUrl }: Props) {
     const picked = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
       allowsEditing: false,
-      quality: 0.88,
     });
 
     if (picked.canceled || !picked.assets?.[0]?.uri) return;
